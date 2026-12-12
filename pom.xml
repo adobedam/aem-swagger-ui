@@ -40,6 +40,13 @@
         <keyname>33C0330C91FCC3C1</keyname>
         <server>central</server>
         <flatten.skip>false</flatten.skip>
+        <!--
+            Overrides the 0.7.0 pinned in central-maven-parent 1.0.13. Versions before 0.11.0
+            fail on the "warnings" field the Central Portal API now returns. 0.12.0 defaults:
+            waitUntil=VALIDATED (the build succeeds once Central has validated the upload)
+            and autoPublish=false (publishing stays a manual step in the Central Portal).
+        -->
+        <central-publishing-maven-plugin>0.12.0</central-publishing-maven-plugin>
     </properties>
 
     <scm>
